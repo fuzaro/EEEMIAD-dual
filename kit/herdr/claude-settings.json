@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(herdr pane send-keys:*)",
+      "Bash(herdr pane send-text:*)",
+      "Bash(herdr pane run:*)",
+      "Bash(herdr agent send-keys:*)"
+    ]
+  }
+}

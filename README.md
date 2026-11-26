@@ -4,7 +4,7 @@
 *The two-agent instantiation of EEE: one that decides, one that builds*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-v0.4.1-yellow.svg)](ROADMAP.md)
+[![Status](https://img.shields.io/badge/Status-v0.6.0-yellow.svg)](ROADMAP.md)
 [![Depends on](https://img.shields.io/badge/Depends_on-EEEMIAD-purple.svg)](https://github.com/fuzaro/EEEMIAD)
 
 > **Use o agente reflexivo para decidir o que construir. Use o agente executivo para construir o que foi decidido. ADRs e specs são a moeda de handoff entre eles.**
@@ -21,6 +21,8 @@
 - 🇺🇸 [Cross-session communication (English)](docs/en/03-cross-session-communication.md)
 - 🇧🇷 [Instalação neutra quanto ao harness (Português)](docs/pt/04-instalacao-neutra.md)
 - 🇺🇸 [Harness-neutral installation (English)](docs/en/04-harness-neutral-installation.md)
+- 🇧🇷 [Vários harnesses no mesmo projeto, com herdr (Português)](docs/pt/05-varios-harnesses.md)
+- 🇺🇸 [Several harnesses in one project, with herdr (English)](docs/en/05-multiple-harnesses.md)
 
 ---
 
@@ -87,6 +89,14 @@ As skills e os agentes daqui são escritos para o Claude Code. Num projeto, inst
 python3 ~/EEEMIAD/starter/eee_init.py ~/projetos/meu-sistema --dual --harness claude,codex,gemini
 ```
 
+## Vários harnesses com herdr / Several harnesses with herdr
+
+Agentes de ferramentas e modelos diferentes (Claude Code, Codex, Antigravity, opencode…) no mesmo repositório, coordenados pelo [herdr](https://herdr.dev/tui/docs/). Um orquestrador distribui pacotes em arquivo e espera; quem confere usa harness diferente do autor; nenhum agente digita no terminal de outro; todo pedido de permissão é do operador. A primeira rodada é de leitura: cada agente prova que leu o projeto, e um verificador confere as respostas e os vereditos contra o repositório. Pilotado com quatro agentes de três harnesses. → [docs/pt/05](docs/pt/05-varios-harnesses.md) · [docs/en/05](docs/en/05-multiple-harnesses.md)
+
+```bash
+python3 ~/EEEMIAD/starter/eee_init.py ~/projetos/meu-sistema --herdr --harness claude,codex,antigravity
+```
+
 ## Estrutura / Layout
 
 ```
@@ -95,9 +105,11 @@ EEEMIAD-dual/
 ├── docs/{pt,en}/02-*                        delegação opcional por nível de contexto
 ├── docs/{pt,en}/03-*                        comunicação entre sessões (Remote Control)
 ├── docs/{pt,en}/04-*                        instalação neutra quanto ao harness (AGENTS.md, playbooks, adaptadores)
+├── docs/{pt,en}/05-*                        vários harnesses no mesmo projeto (herdr como referência)
 ├── agents/                                  eee-local-executor · eee-local-checker · eee-module-builder · eee-oracle-writer
-├── kit/                                     instalável por `eee_init --dual` (EEEMIAD)
-│   ├── playbooks/{pt,en}/                   architect · executor · gate-checker · task-router · cross-session (sem nome de ferramenta ou modelo)
+├── kit/                                     instalável por `eee_init --dual` e `--herdr` (EEEMIAD)
+│   ├── playbooks/{pt,en}/                   architect · executor · gate-checker · task-router · cross-session · orchestrator (sem nome de ferramenta ou modelo)
+│   ├── herdr/                               pacote de leitura (PT/EN), check_reading.py + par discordável, trava H1 do Claude Code
 │   └── adapters/{pt,en}/claude/             skills e agentes do Claude Code: ≤ 20 linhas, só ponteiros para eee/playbooks/
 ├── propostas/                              propostas datadas, com status
 ├── templates/{pt,en}/

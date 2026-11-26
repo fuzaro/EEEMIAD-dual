@@ -39,6 +39,7 @@ projeto/
 | `skills/eee-gate-checker` | `eee/playbooks/gate-checker.md` | `.claude/skills/eee-gate-checker/SKILL.md` |
 | `skills/eee-task-router` | `eee/playbooks/task-router.md` | `.claude/skills/eee-task-router/SKILL.md` |
 | `docs/*/03` | `eee/playbooks/cross-session.md` | `.claude/skills/eee-cross-session/SKILL.md` |
+| `docs/*/05` | `eee/playbooks/orchestrator.md` (com `--herdr`: pacote de leitura em `eee/handoff/r1/`, `tools/eee/check_reading.py`) | `.claude/skills/eee-orchestrator/SKILL.md` + `.claude/settings.json` (trava H1) |
 | `agents/eee-*.md` | o papel fica no playbook | `.claude/agents/eee-*.md` (só `model`, `tools` e o ponteiro) |
 | `templates/*` | `eee/kit/templates/` + `eee/kit/VERSION` | — |
 

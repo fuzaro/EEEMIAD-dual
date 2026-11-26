@@ -26,10 +26,12 @@
 - [x] `kit/` com playbooks neutros e adaptadores do Claude Code (PT/EN), instalados por `eee_init --dual` (EEEMIAD 1.8.0).
 - [x] EEEMIAD apresenta o dual como segundo modo de uso (ch. 01 §5, ch. 08 §5, ch. 12 §8).
 
-## v0.6.0 — Vários harnesses (piloto DUAL-ARC-001)
-- [ ] Doc 05 neutro quanto a ferramenta: papéis em harnesses diferentes, worktree por papel, handoff no repositório, regras H1–H6.
-- [ ] herdr como instância de referência, só depois do piloto (`propostas/2026-11-26-multi-harness-herdr.md` §7).
-- [ ] Charter com `roles:`; template de handoff; hook que impede um agente de digitar no terminal de outro.
+## v0.6.0 — Vários harnesses, com herdr (2026-11-26) ✅
+- [x] Doc 05 neutro quanto a ferramenta: papéis em harnesses diferentes, handoff no repositório, regras H1–H6, o que o piloto mostrou.
+- [x] herdr como instância de referência, depois do piloto (rodada de leitura com Claude Code ×2, Codex e Antigravity).
+- [x] Playbook do orquestrador, pacote de leitura, `check_reading.py` com par discordável e trava H1 do Claude Code, instalados por `eee_init --herdr`.
+- [ ] Trava H1 equivalente no Codex e no Antigravity (hoje a regra vale pelo playbook) e independente da pasta de início no Claude Code.
+- [ ] Rodada com código: worktree por papel, oráculo de outro fornecedor e contagem n de N de defeitos pegos (P3 da proposta).
 
 ## v0.7.0 — Profundidade
 - [ ] Capítulo "Zona cinzenta": tabela de quem começa (spec vago, bug sem causa raiz, feature pequena, renomeação).

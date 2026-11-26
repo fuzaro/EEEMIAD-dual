@@ -1,7 +1,7 @@
 # 📐 PROPOSTA · EEEMIAD-dual como modo de uso da EEE, com vários harnesses e herdr como facilitador
 
 ```yaml
-status: PARTE-1-ACEITA       # 2026-11-26: operador aprovou a parte 1 ("aprove a parte 1 e implemente"); parte 2 em piloto: "herdr instalado. Podemos começar testando todas instancias do mesmo harness, Claude code e Antigravity, codex. misturando entre eles."
+status: ACEITA               # 2026-11-26: piloto de leitura feito (3/3 respostas, 3 vereditos de harness ≠ autor, trava H1 negada dentro da pasta e refutada fora); operador: "quero a EEEMIAD com a opção de dual com herdr" (v0.6.0, EEEMIAD 2.0.0). Antes: 2026-11-26: operador aprovou a parte 1 ("aprove a parte 1 e implemente"); parte 2 em piloto: "herdr instalado. Podemos começar testando todas instancias do mesmo harness, Claude code e Antigravity, codex. misturando entre eles."
 data: 2026-11-26
 afeta: EEEMIAD (README, ch. 01, ch. 08, ch. 12, starter) · EEEMIAD-dual (doc 05 novo, playbooks, templates, ROADMAP)
 nivel_de_prova: 2           # herdr lido da documentação publicada; nada exercitado nesta máquina (herdr ausente)

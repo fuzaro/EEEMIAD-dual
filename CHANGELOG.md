@@ -2,6 +2,18 @@
 
 All notable changes to EEEMIAD-dual are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.6.0] — 2026-11-26
+
+Several harnesses in one project, with herdr as the reference transport (operator decision after the pilot; installed by `eee_init --herdr`, EEEMIAD 2.0.0).
+
+### Added
+- `docs/{pt,en}/05-*`: several harnesses in one project. Why (design diversity, with its measured caveat), rules H1–H6, topology, the first round (reading), configurations (mixed, one harness with N instances, with an alternative), herdr 0.9.5 as the reference instance with its known limits, and what the pilot showed, told by the form of each defect.
+- `kit/playbooks/{pt,en}/orchestrator.md`: the orchestrator hands out packages, waits and checks; never builds, approves or types into another terminal. Adapter `eee-orchestrator`.
+- `kit/herdr/`: reading package (PT/EN); `check_reading.py`, which checks answers against facts extracted from the repository at check time and fails a verdict by the author or by the same harness without `same_family: true`; its disagreeable pair (16 cases, including right answers written in different forms and a direct call through the shebang); `claude-settings.json` denying the commands that type into another pane.
+
+### Changed
+- Proposal `propostas/2026-11-26-multi-harness-herdr.md`: status `ACEITA`, with the pilot result.
+
 ## [0.5.0] — 2026-11-26
 
 EEEMIAD-dual becomes EEE's *dual mode of use*, installable by the EEEMIAD starter (EEEMIAD 1.8.0).
