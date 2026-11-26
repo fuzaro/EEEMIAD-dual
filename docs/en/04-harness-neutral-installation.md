@@ -13,6 +13,9 @@ This repository's skills and agents are written for Claude Code: they name tools
 
 ## 2. The installation
 
+> [!TIP]
+> **In one command:** `python3 ~/EEEMIAD/starter/eee_init.py <folder> --lang en --dual --harness claude,codex,gemini` installs the tree below from this repository's `kit/` (playbooks already rewritten, Claude Code adapters, templates) and records the origin in `eee/kit/VERSION`. The table below shows where each piece comes from, for whoever installs by hand or updates.
+
 ```text
 project/
 ├── AGENTS.md                      canonical entry point (template in EEEMIAD)

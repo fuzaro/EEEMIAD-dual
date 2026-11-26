@@ -81,6 +81,12 @@ Quando parte do trabalho só pode acontecer noutro lugar (credencial, rede, máq
 
 As skills e os agentes daqui são escritos para o Claude Code. Num projeto, instale-os de modo que outra ferramenta, outro modelo ou outra pessoa continue a partir do repositório: `AGENTS.md` como entrada, os papéis reescritos como playbooks neutros em `eee/playbooks/`, o estado operacional e o diário de evidências versionados, e as skills e agentes do Claude Code como adaptadores de poucas linhas verificados pelo gate único. A memória da sessão é atalho, não fonte. → [docs/pt/04](docs/pt/04-instalacao-neutra.md) · [docs/en/04](docs/en/04-harness-neutral-installation.md) · princípio em EEEMIAD 08 §8
 
+**Em um comando:** o `kit/` deste repositório (playbooks neutros por papel e adaptadores do Claude Code, PT e EN) é instalado pelo starter do EEEMIAD, que é o **modo dual** de uso da EEE:
+
+```bash
+python3 ~/EEEMIAD/starter/eee_init.py ~/projetos/meu-sistema --dual --harness claude,codex,gemini
+```
+
 ## Estrutura / Layout
 
 ```
@@ -90,6 +96,10 @@ EEEMIAD-dual/
 ├── docs/{pt,en}/03-*                        comunicação entre sessões (Remote Control)
 ├── docs/{pt,en}/04-*                        instalação neutra quanto ao harness (AGENTS.md, playbooks, adaptadores)
 ├── agents/                                  eee-local-executor · eee-local-checker · eee-module-builder · eee-oracle-writer
+├── kit/                                     instalável por `eee_init --dual` (EEEMIAD)
+│   ├── playbooks/{pt,en}/                   architect · executor · gate-checker · task-router · cross-session (sem nome de ferramenta ou modelo)
+│   └── adapters/{pt,en}/claude/             skills e agentes do Claude Code: ≤ 20 linhas, só ponteiros para eee/playbooks/
+├── propostas/                              propostas datadas, com status
 ├── templates/{pt,en}/
 │   ├── brief-template.md                    handoff reflexivo → executivo, com pré-voo
 │   ├── evaluation-ledger-template.md        avaliação de cumprimento decisão por decisão

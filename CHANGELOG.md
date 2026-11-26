@@ -2,6 +2,17 @@
 
 All notable changes to EEEMIAD-dual are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.5.0] — 2026-11-26
+
+EEEMIAD-dual becomes EEE's *dual mode of use*, installable by the EEEMIAD starter (EEEMIAD 1.8.0).
+
+### Added
+- **`kit/`**: what `eee_init --dual` installs into a project.
+  - `kit/playbooks/{pt,en}/`: the five roles (architect, executor, gate-checker, task-router, cross-session) rewritten with no tool or model name (doc 04 §3), with every path pointing to the installed project.
+  - `kit/adapters/{pt,en}/claude/`: Claude Code skills and agents as thin adapters (≤ 20 lines, pointer to `eee/playbooks/`, model mapping only here).
+- Cross-session playbook: **no agent answers another agent's approval prompt**; the handoff is a file in the repository (`eee/handoff/<arc>/`) and the channel carries only the path; an agent's state (finished, idle) is a signal to look, not a gate.
+- `propostas/2026-11-26-multi-harness-herdr.md`: dual mode across harnesses, with herdr as an optional transport (part 1 accepted; part 2 as pilot arc).
+
 ## [0.4.1] — 2026-11-17
 
 ### Changed
